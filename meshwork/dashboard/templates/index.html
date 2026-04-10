@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>meshwork dashboard</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+    <header>
+        <h1>meshwork</h1>
+        <span class="subtitle">AI Interoperability Middleware</span>
+        <span id="ws-status" class="ws-indicator"></span>
+        <button id="refresh-btn" onclick="refreshAll()">Refresh</button>
+    </header>
+
+    <main>
+        <section id="agents-panel" class="panel">
+            <h2>Agent Registry</h2>
+            <div id="agents-list" class="content">Loading...</div>
+        </section>
+
+        <section id="messages-panel" class="panel">
+            <h2>Message Flow <span id="live-badge" class="live-badge" style="display:none">LIVE</span></h2>
+            <div id="channel-select"></div>
+            <div id="messages-list" class="content">Select a channel</div>
+        </section>
+
+        <section id="context-panel" class="panel">
+            <h2>Context Inspector</h2>
+            <div id="context-data" class="content">Loading...</div>
+        </section>
+
+        <section id="workflow-panel" class="panel">
+            <h2>Workflow Monitor</h2>
+            <div id="workflow-data" class="content">No active workflows</div>
+        </section>
+    </main>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
